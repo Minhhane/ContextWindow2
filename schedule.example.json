@@ -1,0 +1,26 @@
+[
+  {
+    "id": "demo-work",
+    "title": "Làm việc",
+    "time": "08:30",
+    "repeatDays": [1, 2, 3, 4, 5],
+    "sceneId": "work",
+    "enabled": true
+  },
+  {
+    "id": "demo-porch",
+    "title": "Bật đèn cổng khi hoàng hôn",
+    "time": "17:37",
+    "repeatDays": [0, 1, 2, 3, 4, 5, 6],
+    "sceneId": null,
+    "enabled": true
+  },
+  {
+    "id": "demo-sleep",
+    "title": "Đi ngủ",
+    "time": "23:30",
+    "repeatDays": [0, 1, 2, 3, 4, 5, 6],
+    "sceneId": "sleep",
+    "enabled": true
+  }
+]

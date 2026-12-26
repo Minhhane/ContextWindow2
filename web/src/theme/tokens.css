@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --bg-1: #0b2631;
+  --bg-2: #212b34;
+  --frame: #090c13;
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(255, 255, 255, 0.11);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --active: #4a6c6e;
+  --chip: #233e45;
+  --mint: #a8eeb8;
+  --mint-ring: #68b865;
+  --blue: #b3e1ff;
+  --yellow: #ffe2a4;
+  --bar: #6990b9;
+  --bar-bright: #95b8e2;
+  --danger: #e89a9a;
+  --text: #f2f6f7;
+  --text-dim: #a9bcc1;
+  --text-mute: rgba(169, 188, 193, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--frame);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-screen {
+  background:
+    radial-gradient(ellipse 68% 65% at 14% 22%, rgba(34, 88, 96, 0.75) 0%, rgba(11, 38, 49, 0) 68%),
+    radial-gradient(ellipse 65% 60% at 88% 12%, rgba(39, 77, 94, 0.55) 0%, rgba(11, 38, 49, 0) 70%),
+    radial-gradient(ellipse 55% 55% at 75% 88%, rgba(28, 56, 70, 0.45) 0%, rgba(9, 16, 24, 0) 70%),
+    linear-gradient(145deg, #0e2d38 0%, #0d222c 38%, #10202a 70%, #0a141c 100%);
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.045) 100%
+  );
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.glass-pill:hover {
+  background: rgba(255, 255, 255, 0.125);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.glass-pill-active {
+  background: linear-gradient(180deg, rgba(102, 146, 152, 0.62) 0%, rgba(74, 108, 110, 0.56) 100%);
+  border-color: rgba(185, 224, 226, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.glass-btn {
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 12px;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.glass-btn:active {
+  transform: scale(0.97);
+}
+
+.tablet-bezel {
+  background: linear-gradient(180deg, #1b1e25 0%, #090c13 6%, #090c13 94%, #151921 100%);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.72),
+    0 0 0 1.5px rgba(255, 255, 255, 0.09),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12);
+}
+
+/* Custom subtle scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.skeleton {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* Compact range slider matching glass UI */
+input[type="range"].glass-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.18);
+  height: 3px;
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"].glass-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f2f6f7;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+input[type="range"].glass-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 50%;
+  background: #f2f6f7;
+  cursor: pointer;
+}
